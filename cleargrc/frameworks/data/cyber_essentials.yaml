@@ -1,0 +1,107 @@
+id: cyber_essentials
+name: UK Cyber Essentials
+version: willow
+description: 'UK Cyber Essentials technical control themes: firewalls, secure configuration,
+  access control, malware protection, and security updates.'
+controls:
+- id: CE.1
+  title: Firewalls
+  category: Boundary
+  description: Protect the boundary with correctly configured firewalls or equivalent
+    controls.
+  checks:
+  - http.https_enforced
+- id: CE.1.1
+  title: Boundary firewall default deny
+  category: Boundary
+  description: Default-deny inbound traffic except required services.
+  checks:
+  - http.https_enforced
+- id: CE.1.2
+  title: Change default firewall passwords
+  category: Boundary
+  description: Change default administrative passwords on boundary devices.
+  checks:
+  - github.two_factor
+- id: CE.2
+  title: Secure configuration
+  category: Configuration
+  description: Configure computers and network devices securely.
+  checks:
+  - http.hsts
+  - http.csp
+  - http.x_frame_options
+  - github.branch_protection
+- id: CE.2.1
+  title: Remove or disable unnecessary services
+  category: Configuration
+  description: Remove unnecessary user accounts and services.
+  checks:
+  - github.repo_hygiene
+- id: CE.2.2
+  title: Change default passwords
+  category: Configuration
+  description: Change default passwords on devices and software.
+  checks:
+  - local.env_secrets
+- id: CE.3
+  title: User access control
+  category: Access
+  description: Control user accounts and assign privileges appropriately.
+  checks:
+  - github.two_factor
+  - github.required_reviews
+- id: CE.3.1
+  title: Unique user accounts
+  category: Access
+  description: Give each user a unique account.
+  checks:
+  - github.two_factor
+- id: CE.3.2
+  title: Multi-factor authentication for cloud services
+  category: Access
+  description: Use MFA for cloud services.
+  checks:
+  - github.two_factor
+- id: CE.3.3
+  title: Leaver account removal
+  category: Access
+  description: Remove or disable accounts when people leave.
+  checks: []
+- id: CE.4
+  title: Malware protection
+  category: Malware
+  description: Protect devices from malware.
+  checks: []
+- id: CE.4.1
+  title: Anti-malware software
+  category: Malware
+  description: Install and keep anti-malware software active.
+  checks: []
+- id: CE.5
+  title: Security update management
+  category: Patching
+  description: Keep devices and software supported and patched.
+  checks:
+  - github.dependabot
+  - local.lockfile
+- id: CE.5.1
+  title: Automatic updates where possible
+  category: Patching
+  description: Enable automatic updates for supported software.
+  checks:
+  - github.dependabot
+- id: CE.5.2
+  title: Remove unsupported software
+  category: Patching
+  description: Remove software that is no longer supported.
+  checks:
+  - github.dependabot
+  - local.lockfile
+- id: CE.5.3
+  title: Patch high-risk vulnerabilities promptly
+  category: Patching
+  description: Apply high-risk security updates promptly.
+  checks:
+  - github.dependabot
+  - github.secret_scanning

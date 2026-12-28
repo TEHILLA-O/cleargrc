@@ -1,0 +1,109 @@
+mappings:
+- id: policy-governance
+  title: Policy governance and acknowledgement
+  controls:
+    iso27001:
+    - A.5.1
+    - A.5.36
+    uk_gdpr:
+    - Art.5
+    - Art.24
+    soc2:
+    - CC5.3
+    cyber_essentials: []
+- id: access-control
+  title: Access control and authentication
+  controls:
+    iso27001:
+    - A.5.15
+    - A.5.16
+    - A.8.2
+    - A.8.5
+    uk_gdpr:
+    - Art.32
+    soc2:
+    - CC6.1
+    - CC6.2
+    cyber_essentials:
+    - CE.3
+    - CE.3.2
+- id: secure-change
+  title: Secure change and code review
+  controls:
+    iso27001:
+    - A.8.4
+    - A.8.32
+    uk_gdpr:
+    - Art.25
+    soc2:
+    - CC8.1
+    cyber_essentials:
+    - CE.2
+- id: vulnerability-management
+  title: Vulnerability and secret management
+  controls:
+    iso27001:
+    - A.8.8
+    - A.8.12
+    - A.8.28
+    uk_gdpr:
+    - Art.32
+    soc2:
+    - CC6.8
+    - CC7.1
+    cyber_essentials:
+    - CE.5
+    - CE.5.3
+- id: transport-security
+  title: Transport and web security
+  controls:
+    iso27001:
+    - A.5.14
+    - A.8.21
+    - A.8.24
+    - A.8.26
+    uk_gdpr:
+    - Art.32
+    soc2:
+    - CC6.6
+    - CC6.7
+    cyber_essentials:
+    - CE.1
+    - CE.2
+- id: backup-continuity
+  title: Backup, encryption, and continuity
+  controls:
+    iso27001:
+    - A.5.30
+    - A.8.13
+    uk_gdpr:
+    - Art.32
+    soc2:
+    - A1.2
+    - CC7.5
+    cyber_essentials: []
+- id: supplier-assurance
+  title: Supplier and processor assurance
+  controls:
+    iso27001:
+    - A.5.19
+    - A.5.20
+    - A.5.22
+    uk_gdpr:
+    - Art.28
+    soc2:
+    - CC9.2
+    cyber_essentials: []
+- id: incident-readiness
+  title: Incident reporting readiness
+  controls:
+    iso27001:
+    - A.5.24
+    - A.6.8
+    uk_gdpr:
+    - Art.33
+    - Art.34
+    soc2:
+    - CC7.3
+    - CC7.4
+    cyber_essentials: []

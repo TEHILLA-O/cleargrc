@@ -1,0 +1,262 @@
+id: soc2
+name: SOC 2 Trust Services Criteria
+version: '2017'
+description: Trust Services Criteria covering security, availability, confidentiality,
+  and processing integrity.
+controls:
+- id: CC1.1
+  title: 'COSO principle 1: integrity and ethical values'
+  category: Control environment
+  description: The entity demonstrates a commitment to integrity and ethical values.
+  checks:
+  - policy.unacknowledged
+- id: CC1.2
+  title: 'COSO principle 2: board independence and oversight'
+  category: Control environment
+  description: The board oversees internal control.
+  checks: []
+- id: CC1.3
+  title: 'COSO principle 3: structures, reporting lines, authorities'
+  category: Control environment
+  description: Management establishes structures and reporting lines.
+  checks: []
+- id: CC1.4
+  title: 'COSO principle 4: competence'
+  category: Control environment
+  description: The entity attracts and develops competent people.
+  checks:
+  - policy.unacknowledged
+- id: CC1.5
+  title: 'COSO principle 5: accountability'
+  category: Control environment
+  description: The entity holds people accountable for internal control.
+  checks: []
+- id: CC2.1
+  title: 'COSO principle 13: quality information'
+  category: Communication
+  description: The entity uses relevant, quality information.
+  checks: []
+- id: CC2.2
+  title: 'COSO principle 14: internal communication'
+  category: Communication
+  description: The entity communicates internally.
+  checks:
+  - policy.unacknowledged
+- id: CC2.3
+  title: 'COSO principle 15: external communication'
+  category: Communication
+  description: The entity communicates with external parties.
+  checks:
+  - local.security_md
+- id: CC3.1
+  title: 'COSO principle 6: suitable objectives'
+  category: Risk assessment
+  description: The entity specifies suitable objectives.
+  checks: []
+- id: CC3.2
+  title: 'COSO principle 7: identify and analyse risk'
+  category: Risk assessment
+  description: The entity identifies and analyses risk.
+  checks:
+  - policy.overdue_risk_reviews
+- id: CC3.3
+  title: 'COSO principle 8: fraud risk'
+  category: Risk assessment
+  description: The entity considers fraud risk.
+  checks:
+  - github.required_reviews
+- id: CC3.4
+  title: 'COSO principle 9: significant change'
+  category: Risk assessment
+  description: The entity identifies significant change.
+  checks:
+  - github.branch_protection
+- id: CC4.1
+  title: 'COSO principle 16: ongoing and separate evaluations'
+  category: Monitoring
+  description: The entity evaluates internal control.
+  checks:
+  - policy.overdue_risk_reviews
+- id: CC4.2
+  title: 'COSO principle 17: evaluate and communicate deficiencies'
+  category: Monitoring
+  description: The entity evaluates and communicates deficiencies.
+  checks: []
+- id: CC5.1
+  title: 'COSO principle 10: control activities'
+  category: Control activities
+  description: The entity selects control activities that mitigate risk.
+  checks: []
+- id: CC5.2
+  title: 'COSO principle 11: technology general controls'
+  category: Control activities
+  description: The entity selects general controls over technology.
+  checks:
+  - github.branch_protection
+  - local.lockfile
+- id: CC5.3
+  title: 'COSO principle 12: policies and procedures'
+  category: Control activities
+  description: The entity deploys control activities through policies.
+  checks:
+  - policy.expired
+  - policy.unacknowledged
+- id: CC6.1
+  title: Logical access security
+  category: Logical access
+  description: The entity implements logical access security software and infrastructure.
+  checks:
+  - github.two_factor
+  - github.repo_hygiene
+  - http.https_enforced
+- id: CC6.2
+  title: Registration and authorization
+  category: Logical access
+  description: The entity registers and authorises users before issuing credentials.
+  checks:
+  - github.two_factor
+- id: CC6.3
+  title: Access removal
+  category: Logical access
+  description: The entity removes access when no longer required.
+  checks: []
+- id: CC6.4
+  title: Physical access
+  category: Logical access
+  description: The entity restricts physical access.
+  checks: []
+- id: CC6.5
+  title: Asset disposal
+  category: Logical access
+  description: The entity disposes of assets securely.
+  checks: []
+- id: CC6.6
+  title: Boundary protection
+  category: Logical access
+  description: The entity protects against threats outside system boundaries.
+  checks:
+  - http.hsts
+  - http.csp
+  - http.x_frame_options
+  - http.tls_expiry
+- id: CC6.7
+  title: Transmission protection
+  category: Logical access
+  description: The entity restricts transmission of information.
+  checks:
+  - http.https_enforced
+  - http.tls_expiry
+- id: CC6.8
+  title: Malicious software prevention
+  category: Logical access
+  description: The entity prevents or detects malicious software.
+  checks:
+  - github.dependabot
+  - github.secret_scanning
+- id: CC7.1
+  title: Vulnerability detection
+  category: System operations
+  description: The entity detects configuration changes and vulnerabilities.
+  checks:
+  - github.dependabot
+  - github.secret_scanning
+- id: CC7.2
+  title: Anomaly monitoring
+  category: System operations
+  description: The entity monitors for anomalies.
+  checks: []
+- id: CC7.3
+  title: Security event evaluation
+  category: System operations
+  description: The entity evaluates security events.
+  checks:
+  - local.security_md
+- id: CC7.4
+  title: Incident response
+  category: System operations
+  description: The entity responds to identified incidents.
+  checks:
+  - local.security_md
+- id: CC7.5
+  title: Incident recovery
+  category: System operations
+  description: The entity recovers from incidents.
+  checks:
+  - local.backup_encryption
+- id: CC8.1
+  title: Change management
+  category: Change management
+  description: The entity authorises, designs, tests, and approves changes.
+  checks:
+  - github.branch_protection
+  - github.required_reviews
+  - local.lockfile
+- id: CC9.1
+  title: Risk mitigation
+  category: Risk mitigation
+  description: The entity identifies and mitigates business disruption risk.
+  checks:
+  - local.backup_encryption
+  - policy.overdue_risk_reviews
+- id: CC9.2
+  title: Vendor and business partner risk
+  category: Risk mitigation
+  description: The entity assesses vendor and partner risk.
+  checks:
+  - policy.vendor_dpa
+  - policy.vendor_annual_review
+- id: A1.1
+  title: Capacity management
+  category: Availability
+  description: The entity maintains capacity to meet availability commitments.
+  checks: []
+- id: A1.2
+  title: Environmental protections and recovery
+  category: Availability
+  description: The entity protects infrastructure and recovers from backup.
+  checks:
+  - local.backup_encryption
+- id: A1.3
+  title: Recovery testing
+  category: Availability
+  description: The entity tests recovery plan procedures.
+  checks:
+  - local.backup_encryption
+- id: C1.1
+  title: Confidential information identification
+  category: Confidentiality
+  description: The entity identifies confidential information.
+  checks:
+  - local.env_secrets
+- id: C1.2
+  title: Confidential information disposal
+  category: Confidentiality
+  description: The entity disposes of confidential information.
+  checks: []
+- id: PI1.1
+  title: Processing integrity definitions
+  category: Processing integrity
+  description: The entity defines processing integrity commitments.
+  checks: []
+- id: PI1.2
+  title: Input controls
+  category: Processing integrity
+  description: The entity uses input controls.
+  checks: []
+- id: PI1.3
+  title: Processing controls
+  category: Processing integrity
+  description: The entity uses processing controls.
+  checks:
+  - github.required_reviews
+- id: PI1.4
+  title: Output controls
+  category: Processing integrity
+  description: The entity uses output controls.
+  checks: []
+- id: PI1.5
+  title: Storage controls
+  category: Processing integrity
+  description: The entity stores inputs and outputs completely and accurately.
+  checks:
+  - local.backup_encryption
