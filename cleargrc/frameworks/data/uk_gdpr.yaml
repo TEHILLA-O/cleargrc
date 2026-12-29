@@ -1,0 +1,108 @@
+id: uk_gdpr
+name: UK GDPR
+version: 2018-amended
+description: Article-oriented control catalog covering UK GDPR accountability, rights,
+  processors, security, and breach duties.
+controls:
+- id: Art.5
+  title: Principles relating to processing of personal data
+  category: Principles
+  description: Process personal data lawfully, fairly, transparently, and securely.
+  checks:
+  - policy.expired
+  - local.env_secrets
+- id: Art.6
+  title: Lawfulness of processing
+  category: Principles
+  description: Identify a lawful basis for each processing purpose.
+  checks:
+  - policy.expired
+- id: Art.12
+  title: Transparent information and communication
+  category: Rights
+  description: Provide concise, transparent privacy information.
+  checks:
+  - policy.unacknowledged
+- id: Art.13
+  title: Information to be provided where data are collected from the data subject
+  category: Rights
+  description: Give privacy information at the point of collection.
+  checks: []
+- id: Art.15
+  title: Right of access
+  category: Rights
+  description: Enable data subjects to obtain confirmation and access.
+  checks: []
+- id: Art.17
+  title: Right to erasure
+  category: Rights
+  description: Erase personal data where the right applies.
+  checks: []
+- id: Art.24
+  title: Responsibility of the controller
+  category: Controller duties
+  description: Implement appropriate technical and organisational measures.
+  checks:
+  - policy.expired
+  - policy.overdue_risk_reviews
+- id: Art.25
+  title: Data protection by design and by default
+  category: Controller duties
+  description: Embed data protection into processing design.
+  checks:
+  - http.csp
+  - github.repo_hygiene
+- id: Art.28
+  title: Processor
+  category: Processors
+  description: Use processors only with sufficient guarantees and a contract.
+  checks:
+  - policy.vendor_dpa
+  - policy.vendor_annual_review
+- id: Art.30
+  title: Records of processing activities
+  category: Controller duties
+  description: Maintain records of processing activities.
+  checks:
+  - policy.expired
+- id: Art.32
+  title: Security of processing
+  category: Security
+  description: Implement security appropriate to the risk.
+  checks:
+  - http.https_enforced
+  - http.hsts
+  - http.tls_expiry
+  - github.two_factor
+  - local.backup_encryption
+  - local.env_secrets
+- id: Art.33
+  title: Notification of a personal data breach to the ICO
+  category: Breach
+  description: Notify the regulator of qualifying breaches without undue delay.
+  checks:
+  - local.security_md
+- id: Art.34
+  title: Communication of a personal data breach to the data subject
+  category: Breach
+  description: Tell affected people when a breach is likely to result in high risk.
+  checks:
+  - local.security_md
+- id: Art.35
+  title: Data protection impact assessment
+  category: Accountability
+  description: Assess high-risk processing before it starts.
+  checks:
+  - policy.overdue_risk_reviews
+- id: Art.37
+  title: Designation of the data protection officer
+  category: Accountability
+  description: Appoint a DPO where required.
+  checks: []
+- id: Art.44
+  title: General principle for transfers
+  category: Transfers
+  description: Transfer personal data only with appropriate safeguards.
+  checks:
+  - policy.vendor_dpa
+  - http.tls_expiry
